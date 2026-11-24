@@ -13,7 +13,7 @@ const IMG = (id, w = 1200) =>
 
 window.SITE = {
   nombre: "Cabañas El Puente",
-  eslogan: "Descanso entre bosque, río y montaña",
+  eslogan: "Cabañas rústicas y acogedoras entre pinos",
 
   // Número en formato internacional, solo dígitos (ej. México: 52 + 10 dígitos).
   whatsapp: "", // PENDIENTE — ej. "5215512345678"
@@ -109,8 +109,8 @@ window.SITE = {
       destacados: ["Vista panorámica", "2 baños", "Terraza con asador", "Chimenea"],
       fotos: [
         IMG("1542718610-a1d656d1884c"),
-        IMG("1510798831971-661eb04b3739"),
-        IMG("1506905925346-21bda4d32df4"),
+        IMG("1511497584788-876760111969"),
+        IMG("1542273917363-3b1817f69a2d"),
       ],
     },
   ],
@@ -131,21 +131,21 @@ window.SITE = {
   /* -------------------------- EXPERIENCIAS -------------------------- */
   experiencias: [
     { titulo: "Fogata bajo las estrellas", texto: "Malvaviscos, historias y un cielo sin contaminación lumínica.", foto: IMG("1478131143081-80f7f84ca84d", 900) },
-    { titulo: "Senderos en el bosque", texto: "Caminatas tranquilas entre pinos, ideales al amanecer.", foto: IMG("1441974231531-c6227db76b6e", 900) },
+    { titulo: "Senderos entre pinos", texto: "Caminatas tranquilas bajo los árboles, ideales al amanecer.", foto: IMG("1440581572325-0bea30075d9d", 900) },
     { titulo: "Noche de observación", texto: "Lejos de la ciudad, la Vía Láctea se ve a simple vista.", foto: IMG("1517824806704-9040b037703b", 900) },
-    { titulo: "Atardeceres en el mirador", texto: "El mejor momento del día, con un café o una copa en mano.", foto: IMG("1510312305653-8ed496efae75", 900) },
+    { titulo: "Junto al río", texto: "El agua corriendo entre los pinos: el sonido perfecto para leer o no hacer nada.", foto: IMG("1473448912268-2022ce9509d8", 900) },
   ],
 
   /* -------------------------- GALERÍA -------------------------- */
   galeria: [
-    IMG("1510798831971-661eb04b3739"),
+    IMG("1447752875215-b2761acb3c5d"),
     IMG("1595521624992-48a59aef95e3"),
-    IMG("1505693416388-ac5ce068fe85"),
+    IMG("1513836279014-a89f7a76ae86"),
     IMG("1499696010180-025ef6e1a8f9"),
     IMG("1478131143081-80f7f84ca84d"),
-    IMG("1583847268964-b28dc8f51f92"),
-    IMG("1542718610-a1d656d1884c"),
-    IMG("1517824806704-9040b037703b"),
+    IMG("1418065460487-3e41a6c84dc5"),
+    IMG("1587061949409-02df41d5e562"),
+    IMG("1511497584788-876760111969"),
   ],
 
   /* -------------------------- POLÍTICAS -------------------------- */

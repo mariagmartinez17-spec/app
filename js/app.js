@@ -137,9 +137,9 @@
   }
   const nearestFilter = (n) => { const opts = $$(".filters .chip").map((c) => +c.dataset.filter); return opts.filter((o) => o <= n).pop() ?? 0; };
 
-  $("#cabin-grid").addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]"); if (o) return openCabin(o.dataset.open);
-    const b = e.target.closest("[data-book]"); if (b) return bookCabin(b.dataset.book);
+    const b = e.target.closest("[data-book]"); if (b && byId(b.dataset.book)) return bookCabin(b.dataset.book);
   });
 
   /* ---------- Modal de cabaña ---------- */
@@ -212,7 +212,7 @@
     $("#map-wrap").innerHTML = `<iframe title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(mapQ)}&z=14&output=embed"></iframe>`;
   } else {
     mapsBtn.remove();
-    $("#map-wrap").innerHTML = `<div class="map-placeholder"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy"><div>${icon("pin")}<p><b>Rodeados de naturaleza</b><br>Escríbenos y te enviamos la ubicación.</p></div></div>`;
+    $("#map-wrap").innerHTML = `<div class="map-placeholder"><img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy"><div>${icon("pin")}<p><b>Rodeados de naturaleza</b><br>Escríbenos y te enviamos la ubicación.</p></div></div>`;
   }
   const askBtn = $("#loc-ask"); askBtn.dataset.wa = "Hola, ¿me pueden compartir la ubicación y cómo llegar a las cabañas?";
 

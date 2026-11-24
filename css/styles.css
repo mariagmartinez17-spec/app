@@ -2,20 +2,23 @@
    Cabañas El Puente — estilos
    ========================================================= */
 :root {
-  --bg: #faf7f2;
-  --bg-alt: #f1ece3;
-  --surface: #ffffff;
-  --text: #1e2a24;
-  --muted: #5f6b64;
-  --line: #e3ddd2;
-  --primary: #1f3a2e;      /* verde bosque */
+  --bg: #f3f7f1;           /* verde niebla */
+  --bg-alt: #e3eddf;       /* musgo claro */
+  --surface: #fffdf7;      /* papel cálido */
+  --text: #17291e;
+  --muted: #546659;
+  --line: #d3e0cf;
+  --primary: #1d4d32;      /* verde pino */
   --primary-ink: #ffffff;
-  --accent: #c8743a;       /* madera / ocre */
+  --accent: #b8692f;       /* madera */
   --accent-ink: #ffffff;
+  --leaf: #3f8a55;         /* verde hoja */
   --wa: #1fa855;
-  --focus: #c8743a;
-  --dark-bg: #16241d;
-  --dark-text: #eae6dc;
+  --focus: #3f8a55;
+  --dark-bg: #0f2a1b;      /* bosque profundo */
+  --dark-text: #e4eee2;
+  --pine-1: #2f6b45;
+  --pine-2: #1d4d32;
   --radius: 18px;
   --radius-sm: 12px;
   --shadow: 0 1px 2px rgba(30, 42, 36, .06), 0 8px 24px rgba(30, 42, 36, .08);
@@ -27,16 +30,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1713; --bg-alt: #141e19; --surface: #19251f; --text: #eae6dc; --muted: #a3ada6;
-    --line: #2a3832; --primary: #9cc5a8; --primary-ink: #0f1713; --accent: #e09257; --accent-ink: #1a0f06;
-    --dark-bg: #0b120e; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --bg: #0c1a12; --bg-alt: #112318; --surface: #15291d; --text: #e4eee2; --muted: #9fb3a4;
+    --line: #234030; --primary: #8fd1a4; --primary-ink: #0c1a12; --accent: #e09257; --accent-ink: #1a0f06;
+    --leaf: #6cc287; --focus: #6cc287; --pine-1: #1a3b27; --pine-2: #12301f;
+    --dark-bg: #071209; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f1713; --bg-alt: #141e19; --surface: #19251f; --text: #eae6dc; --muted: #a3ada6;
-  --line: #2a3832; --primary: #9cc5a8; --primary-ink: #0f1713; --accent: #e09257; --accent-ink: #1a0f06;
-  --dark-bg: #0b120e; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  --bg: #0c1a12; --bg-alt: #112318; --surface: #15291d; --text: #e4eee2; --muted: #9fb3a4;
+  --line: #234030; --primary: #8fd1a4; --primary-ink: #0c1a12; --accent: #e09257; --accent-ink: #1a0f06;
+  --leaf: #6cc287; --focus: #6cc287; --pine-1: #1a3b27; --pine-2: #12301f;
+  --dark-bg: #071209; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
   color-scheme: dark;
 }
 
@@ -58,7 +63,7 @@ p { margin: 0 0 1em; }
 .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .container.narrow { max-width: 820px; }
 .muted { color: var(--muted); }
-.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 700; color: var(--accent); margin-bottom: .6rem; }
+.eyebrow { font-family: "Caveat", cursive; font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--accent); margin-bottom: .4rem; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .row.center { justify-content: center; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--primary); color: var(--primary-ink); padding: 10px 16px; border-radius: 8px; z-index: 100; }
@@ -129,11 +134,40 @@ p { margin: 0 0 1em; }
 .hero { position: relative; min-height: min(100svh, 920px); display: flex; align-items: flex-end; color: #fff; isolation: isolate; }
 .hero-media { position: absolute; inset: 0; z-index: -1; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 24s ease-out both; }
-.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,14,.55) 0%, rgba(10,18,14,.15) 35%, rgba(10,18,14,.75) 100%); }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,30,17,.6) 0%, rgba(12,45,25,.12) 38%, rgba(8,30,17,.82) 100%); }
+.hero { padding-bottom: 70px; }
+
+/* ---------- Siluetas de pinos ---------- */
+.treeline { position: relative; }
+.treeline::before, .treeline::after {
+  content: ""; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1;
+  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-position: bottom; mask-position: bottom;
+}
+.treeline::before { bottom: 0; height: 110px; background: var(--tl-back, var(--pine-1)); opacity: .55;
+  -webkit-mask-image: url(../assets/pines-back.svg); mask-image: url(../assets/pines-back.svg);
+  -webkit-mask-size: 300px 100px; mask-size: 300px 100px; }
+.treeline::after { bottom: -1px; height: 90px; background: var(--tl-front, var(--bg));
+  -webkit-mask-image: url(../assets/pines-front.svg); mask-image: url(../assets/pines-front.svg);
+  -webkit-mask-size: 360px 90px; mask-size: 360px 90px; }
+.treeline > .container { position: relative; z-index: 2; }
+.hero.treeline::before { --tl-back: #123a23; opacity: .8; }
+.hero .hero-media { z-index: -1; }
+.tl-alt { --tl-front: var(--bg-alt); }
+.tl-dark { --tl-front: var(--dark-bg); --tl-back: var(--pine-1); }
+.section.treeline { padding-bottom: calc(clamp(64px, 9vw, 110px) + 60px); }
+
+/* Franja de bosque */
+.forest-band { position: relative; min-height: 420px; display: grid; place-items: center; text-align: center; color: #fff; isolation: isolate; overflow: hidden; }
+.forest-band img { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; z-index: -2; }
+.forest-band::backdrop { display: none; }
+.forest-band .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 0%, rgba(10,40,22,.35) 22%, rgba(10,40,22,.45) 78%, var(--bg-alt) 100%); }
+.forest-band blockquote { margin: 0; padding: 60px 20px; font: italic 500 clamp(1.7rem, 4.5vw, 3rem)/1.2 var(--font-display); max-width: 22ch; text-shadow: 0 2px 20px rgba(0,0,0,.4); }
+.forest-band cite { display: block; margin-top: 14px; font: 600 .8rem var(--font-body); letter-spacing: .16em; text-transform: uppercase; font-style: normal; color: #cfe8c9; }
+.leaf-icon { color: var(--leaf); }
 @keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
 .hero-content { padding-top: calc(var(--header-h) + 60px); padding-bottom: 56px; }
 .hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 600; max-width: 14ch; }
-.hero h1 em { font-style: italic; color: #f3c79e; font-weight: 500; }
+.hero h1 em { font-style: italic; color: #f6cf9c; font-weight: 500; text-shadow: 0 0 40px rgba(246,180,100,.35); }
 .hero .eyebrow { color: #f3c79e; }
 .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 40ch; opacity: .92; margin-bottom: 28px; }
 
@@ -306,7 +340,7 @@ p { margin: 0 0 1em; }
 
 /* CTA */
 .cta { position: relative; padding: clamp(72px, 10vw, 120px) 0; text-align: center; color: #fff; isolation: isolate;
-  background: linear-gradient(rgba(15,23,19,.7), rgba(15,23,19,.7)), url("https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1800&q=70") center / cover; }
+  background: linear-gradient(rgba(10,36,20,.55), rgba(10,36,20,.72)), url("https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?auto=format&fit=crop&w=1800&q=70") center / cover; }
 .cta h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
 .cta p { opacity: .9; font-size: 1.1rem; margin-bottom: 28px; }
 
@@ -378,3 +412,29 @@ dialog::backdrop { background: rgba(8,13,10,.7); backdrop-filter: blur(4px); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Toque rústico y acogedor ---------- */
+body::before { /* grano artesanal muy sutil */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 300; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-media::before { /* luz cálida de leña */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(60% 50% at 70% 75%, rgba(255,170,80,.22), transparent 70%);
+}
+.cabin, .values li, .service-grid li, .booking-card { border-color: color-mix(in srgb, var(--accent) 18%, var(--line)); }
+.cabin-body h3, .modal-body h3 { font-style: italic; }
+.btn-accent { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #fff), var(--accent)); }
+
+/* Escapada romántica */
+.romance { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+.romance-photos { position: relative; padding: 0 40px 60px 0; }
+.rp-main { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); box-shadow: var(--shadow-lg); }
+.rp-small { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 8px solid var(--bg-alt); box-shadow: var(--shadow-lg); }
+.rp-note { position: absolute; left: 18px; bottom: 18px; font: 700 1.6rem "Caveat", cursive; color: #fff; background: rgba(15,42,27,.72); padding: 4px 16px; border-radius: 999px; transform: rotate(-4deg); }
+.romance-list { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 16px; }
+.romance-list li { display: flex; gap: 14px; align-items: flex-start; }
+.romance-list .v-ico { font-size: 1.3rem; color: #c0504d; background: color-mix(in srgb, #c0504d 12%, transparent); }
+.romance-list b { display: block; }
+.romance-list p { margin: 0; color: var(--muted); font-size: .94rem; }
+@media (max-width: 860px) { .romance { grid-template-columns: 1fr; } .romance-photos { max-width: 460px; margin: 0 auto; } }
