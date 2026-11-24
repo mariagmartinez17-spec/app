@@ -1,5 +1,5 @@
 /* Service worker: la app funciona sin conexión con lo último que se visitó. */
-const CACHE = "elpuente-v2";
+const CACHE = "elpuente-v3";
 const CORE = ["./", "index.html", "css/styles.css", "js/config.js", "js/app.js", "assets/favicon.svg", "manifest.webmanifest"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

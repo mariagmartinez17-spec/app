@@ -24,10 +24,31 @@ window.SITE = {
   locale: "es-MX",
 
   ubicacion: {
-    direccion: "", // PENDIENTE — calle, número, localidad
-    referencia: "", // PENDIENTE — ej. "A 5 min del centro, cruzando el puente colgante"
-    // Pega aquí la búsqueda o coordenadas para el mapa, ej. "19.4326,-99.1332"
-    mapa: "", // PENDIENTE
+    pueblo: "Mazamitla",
+    estado: "Jalisco",
+    pais: "MX",
+    direccion: "Mazamitla, Jalisco, México", // PENDIENTE — agregar calle y número exactos
+    referencia: "En la Sierra del Tigre, a unas 2 horas en auto de Guadalajara (≈130 km).", // PENDIENTE — referencia exacta
+    // Búsqueda o coordenadas para el mapa. Cambia por las coordenadas exactas, ej. "19.9150,-103.0190"
+    mapa: "Mazamitla, Jalisco, México",
+  },
+
+  /* -------------------------- EL PUEBLO -------------------------- */
+  pueblo: {
+    titulo: "Mazamitla, Pueblo Mágico",
+    intro:
+      "Conocido como «la Suiza de México», Mazamitla es un Pueblo Mágico (desde 2005) en la Sierra del Tigre, al sur de Jalisco. Bosques de pino, aire frío y limpio, calles empedradas y casitas de fachada blanca con techos de teja y balcones de madera.",
+    datos: [
+      ["Pueblo Mágico", "desde 2005"],
+      ["≈ 2 h", "desde Guadalajara"],
+      ["Sierra del Tigre", "bosque de pino"],
+    ],
+    lugares: [
+      { icono: "water", titulo: "Cascada El Salto", texto: "Una caminata entre pinos en la zona de Los Cazos te lleva hasta esta cascada." },
+      { icono: "route", titulo: "Parques de aventura", texto: "Tirolesas, cuatrimotos y puentes colgantes para los más aventureros." },
+      { icono: "tree", titulo: "Cabalgatas y senderos", texto: "Recorre la Sierra del Tigre a caballo o a pie." },
+      { icono: "pin", titulo: "Centro del pueblo", texto: "Plaza principal, calles empedradas, artesanías y dulces típicos." },
+    ],
   },
 
   horarios: { checkIn: "15:00", checkOut: "12:00" }, // PENDIENTE
@@ -161,6 +182,8 @@ window.SITE = {
   faq: [
     ["¿Cómo reservo?", "Elige tu cabaña y fechas, toca «Reservar por WhatsApp» y te llega un mensaje listo con tu solicitud. Te confirmamos disponibilidad y la forma de pago."],
     ["¿Los precios son por persona?", "No. El precio es por cabaña por noche, hasta la capacidad indicada."],
+    ["¿Cómo llego desde Guadalajara?", "Mazamitla está a unas 2 horas en auto de Guadalajara (≈130 km). Al reservar te enviamos la ubicación exacta de las cabañas por WhatsApp."],
+    ["¿Qué clima hace en Mazamitla?", "Es clima de montaña: días templados y noches frescas todo el año, y frías en invierno. Trae ropa abrigadora; la chimenea hace el resto."],
     ["¿Hay señal de celular?", "Hay Wi-Fi en las cabañas. La señal de celular puede variar según tu compañía."],
     ["¿Puedo llevar a mi mascota?", "Escríbenos antes de reservar para confirmar si hay una cabaña disponible para mascotas."],
     ["¿A qué hora es la entrada y la salida?", "Entrada a partir de las 15:00 y salida antes de las 12:00. Si necesitas otro horario, pregúntanos."],

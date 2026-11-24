@@ -200,6 +200,16 @@
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest("[data-close]")) lb.close(); });
   lb.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") lbShow(lbI + 1); if (e.key === "ArrowLeft") lbShow(lbI - 1); });
 
+  /* ---------- Pueblo (Mazamitla) ---------- */
+  const P = S.pueblo;
+  if (P) {
+    $("#town-title").textContent = P.titulo;
+    $("#town-intro").textContent = P.intro;
+    $("#town-facts").innerHTML = P.datos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+    $("#town-grid").innerHTML = P.lugares.map((l) => `
+      <li class="reveal"><span class="v-ico">${icon(l.icono)}</span><b>${esc(l.titulo)}</b><p>${esc(l.texto)}</p></li>`).join("");
+  } else $("#mazamitla").remove();
+
   /* ---------- Ubicación ---------- */
   const U = S.ubicacion || {};
   $("#loc-address").textContent = U.direccion || "Te compartimos la ubicación exacta al confirmar tu reserva.";
@@ -340,7 +350,9 @@
     amenityFeature: S.servicios.map((s) => ({ "@type": "LocationFeatureSpecification", name: s.titulo, value: true })),
   };
   if (waNumber) ld.telephone = "+" + waNumber;
-  if (U.direccion) ld.address = U.direccion;
+  ld.address = { "@type": "PostalAddress", addressLocality: U.pueblo, addressRegion: U.estado, addressCountry: U.pais };
+  if (U.direccion) ld.address.streetAddress = U.direccion;
+  ld.description = `${S.eslogan} en ${U.pueblo}, ${U.estado}.`;
   $("#ld-json").textContent = JSON.stringify(ld);
 
   /* ---------- Init ---------- */
