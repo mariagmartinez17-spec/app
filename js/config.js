@@ -1,0 +1,169 @@
+/* =====================================================================
+   CABAÑAS EL PUENTE — CONFIGURACIÓN DEL SITIO
+   ---------------------------------------------------------------------
+   Todo el contenido editable vive aquí. Cambia estos valores y el sitio
+   se actualiza solo (no hace falta tocar HTML ni CSS).
+
+   ⚠️  Los campos marcados con  // PENDIENTE  son datos de ejemplo que
+       debe confirmar la dueña del negocio antes de difundir el sitio.
+   ===================================================================== */
+
+const IMG = (id, w = 1200) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+
+window.SITE = {
+  nombre: "Cabañas El Puente",
+  eslogan: "Descanso entre bosque, río y montaña",
+
+  // Número en formato internacional, solo dígitos (ej. México: 52 + 10 dígitos).
+  whatsapp: "", // PENDIENTE — ej. "5215512345678"
+  correo: "",   // PENDIENTE — opcional
+  instagram: "", // PENDIENTE — opcional, ej. "cabanaselpuente"
+
+  moneda: "MXN", // PENDIENTE — MXN, ARS, COP, CLP, USD…
+  locale: "es-MX",
+
+  ubicacion: {
+    direccion: "", // PENDIENTE — calle, número, localidad
+    referencia: "", // PENDIENTE — ej. "A 5 min del centro, cruzando el puente colgante"
+    // Pega aquí la búsqueda o coordenadas para el mapa, ej. "19.4326,-99.1332"
+    mapa: "", // PENDIENTE
+  },
+
+  horarios: { checkIn: "15:00", checkOut: "12:00" }, // PENDIENTE
+  minNoches: 1,
+  recargoFinDeSemana: 0.15, // +15 % viernes y sábado. Pon 0 para desactivar.
+
+  /* -------------------------- CABAÑAS -------------------------- */
+  // PENDIENTE — nombres, capacidad y precios de ejemplo.
+  cabanas: [
+    {
+      id: "roble",
+      nombre: "Cabaña El Roble",
+      etiqueta: "Ideal para parejas",
+      capacidad: 2,
+      recamaras: 1,
+      camas: "1 cama King",
+      banos: 1,
+      m2: 38,
+      precio: 1450,
+      descripcion:
+        "Cabaña de troncos rodeada de pinos, con chimenea frente a la cama y terraza privada para el café de la mañana. Pensada para desconectarse en pareja.",
+      destacados: ["Chimenea", "Terraza privada", "Vista al bosque", "Cafetera"],
+      fotos: [
+        IMG("1449158743715-0a90ebb6d2d8"),
+        IMG("1505693416388-ac5ce068fe85"),
+        IMG("1499696010180-025ef6e1a8f9"),
+      ],
+    },
+    {
+      id: "pino",
+      nombre: "Cabaña El Pino",
+      etiqueta: "Más reservada",
+      capacidad: 4,
+      recamaras: 2,
+      camas: "1 Queen + 2 individuales",
+      banos: 1,
+      m2: 55,
+      precio: 2200,
+      descripcion:
+        "Estilo A-frame con ventanales de piso a techo, cocina equipada y asador propio. Perfecta para familias pequeñas o dos parejas.",
+      destacados: ["Asador propio", "Cocina equipada", "Ventanales", "Wi-Fi"],
+      fotos: [
+        IMG("1595521624992-48a59aef95e3"),
+        IMG("1583847268964-b28dc8f51f92"),
+        IMG("1522771739844-6a9f6d5f14af"),
+      ],
+    },
+    {
+      id: "rio",
+      nombre: "Cabaña El Río",
+      etiqueta: "Junto al agua",
+      capacidad: 4,
+      recamaras: 1,
+      camas: "1 Queen + sofá cama",
+      banos: 1,
+      m2: 48,
+      precio: 1950,
+      descripcion:
+        "A unos pasos del río. Duerme con el sonido del agua, descansa en la hamaca y cena bajo las estrellas en el fogatero.",
+      destacados: ["Hamaca", "Fogatero", "Cerca del río", "Chimenea"],
+      fotos: [
+        IMG("1587061949409-02df41d5e562"),
+        IMG("1513694203232-719a280e022f"),
+        IMG("1441974231531-c6227db76b6e"),
+      ],
+    },
+    {
+      id: "mirador",
+      nombre: "Cabaña El Mirador",
+      etiqueta: "Para grupos",
+      capacidad: 6,
+      recamaras: 3,
+      camas: "2 Queen + 2 individuales",
+      banos: 2,
+      m2: 85,
+      precio: 3200,
+      descripcion:
+        "La más amplia del complejo, en la parte alta del terreno. Atardeceres sobre la montaña, sala con chimenea y una terraza grande con asador.",
+      destacados: ["Vista panorámica", "2 baños", "Terraza con asador", "Chimenea"],
+      fotos: [
+        IMG("1542718610-a1d656d1884c"),
+        IMG("1510798831971-661eb04b3739"),
+        IMG("1506905925346-21bda4d32df4"),
+      ],
+    },
+  ],
+
+  /* -------------------------- SERVICIOS -------------------------- */
+  // PENDIENTE — marca solo los que realmente se ofrecen.
+  servicios: [
+    { icono: "fire", titulo: "Chimenea", texto: "Leña incluida para las noches frías." },
+    { icono: "grill", titulo: "Asador", texto: "Asadores y utensilios para tu carne asada." },
+    { icono: "wifi", titulo: "Wi-Fi", texto: "Conexión para lo indispensable." },
+    { icono: "car", titulo: "Estacionamiento", texto: "Gratuito y dentro de la propiedad." },
+    { icono: "kitchen", titulo: "Cocina equipada", texto: "Estufa, refrigerador, vajilla y cafetera." },
+    { icono: "bed", titulo: "Blancos y toallas", texto: "Camas listas a tu llegada." },
+    { icono: "water", titulo: "Agua caliente", texto: "Regadera con agua caliente todo el día." },
+    { icono: "tree", titulo: "Áreas verdes", texto: "Jardín, hamacas y fogatero común." },
+  ],
+
+  /* -------------------------- EXPERIENCIAS -------------------------- */
+  experiencias: [
+    { titulo: "Fogata bajo las estrellas", texto: "Malvaviscos, historias y un cielo sin contaminación lumínica.", foto: IMG("1478131143081-80f7f84ca84d", 900) },
+    { titulo: "Senderos en el bosque", texto: "Caminatas tranquilas entre pinos, ideales al amanecer.", foto: IMG("1441974231531-c6227db76b6e", 900) },
+    { titulo: "Noche de observación", texto: "Lejos de la ciudad, la Vía Láctea se ve a simple vista.", foto: IMG("1517824806704-9040b037703b", 900) },
+    { titulo: "Atardeceres en el mirador", texto: "El mejor momento del día, con un café o una copa en mano.", foto: IMG("1510312305653-8ed496efae75", 900) },
+  ],
+
+  /* -------------------------- GALERÍA -------------------------- */
+  galeria: [
+    IMG("1510798831971-661eb04b3739"),
+    IMG("1595521624992-48a59aef95e3"),
+    IMG("1505693416388-ac5ce068fe85"),
+    IMG("1499696010180-025ef6e1a8f9"),
+    IMG("1478131143081-80f7f84ca84d"),
+    IMG("1583847268964-b28dc8f51f92"),
+    IMG("1542718610-a1d656d1884c"),
+    IMG("1517824806704-9040b037703b"),
+  ],
+
+  /* -------------------------- POLÍTICAS -------------------------- */
+  // PENDIENTE — ajustar a las reglas reales del lugar.
+  politicas: [
+    ["Anticipo", "Se aparta con el 50 % del total. El resto se paga al llegar."],
+    ["Cancelación", "Cancelación sin costo hasta 7 días antes de la llegada."],
+    ["Mascotas", "Pregunta por disponibilidad de cabañas pet friendly."],
+    ["Silencio", "De 23:00 a 8:00 para el descanso de todos."],
+  ],
+
+  /* -------------------------- PREGUNTAS FRECUENTES -------------------------- */
+  faq: [
+    ["¿Cómo reservo?", "Elige tu cabaña y fechas, toca «Reservar por WhatsApp» y te llega un mensaje listo con tu solicitud. Te confirmamos disponibilidad y la forma de pago."],
+    ["¿Los precios son por persona?", "No. El precio es por cabaña por noche, hasta la capacidad indicada."],
+    ["¿Hay señal de celular?", "Hay Wi-Fi en las cabañas. La señal de celular puede variar según tu compañía."],
+    ["¿Puedo llevar a mi mascota?", "Escríbenos antes de reservar para confirmar si hay una cabaña disponible para mascotas."],
+    ["¿A qué hora es la entrada y la salida?", "Entrada a partir de las 15:00 y salida antes de las 12:00. Si necesitas otro horario, pregúntanos."],
+    ["¿Qué debo llevar?", "Ropa abrigadora, calzado cómodo para caminar, lámpara y tus alimentos. Nosotros ponemos blancos, toallas, leña y utensilios de cocina."],
+  ],
+};
