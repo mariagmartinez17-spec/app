@@ -340,7 +340,7 @@ p { margin: 0 0 1em; }
 
 /* CTA */
 .cta { position: relative; padding: clamp(72px, 10vw, 120px) 0; text-align: center; color: #fff; isolation: isolate;
-  background: linear-gradient(rgba(10,36,20,.55), rgba(10,36,20,.72)), url("https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?auto=format&fit=crop&w=1800&q=70") center / cover; }
+  background: linear-gradient(rgba(10,36,20,.55), rgba(10,36,20,.72)), url("../assets/img/1418065460487-3e41a6c84dc5.jpg") center / cover; }
 .cta h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
 .cta p { opacity: .9; font-size: 1.1rem; margin-bottom: 28px; }
 
@@ -440,7 +440,7 @@ body::before { /* grano artesanal muy sutil */
 @media (max-width: 860px) { .romance { grid-template-columns: 1fr; } .romance-photos { max-width: 460px; margin: 0 auto; } }
 
 /* Mazamitla */
-.section.town { background: linear-gradient(180deg, rgba(7,26,15,.92), rgba(7,26,15,.74) 50%, rgba(7,26,15,.9)), url("https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=2000&q=70") center / cover; }
+.section.town { background: linear-gradient(180deg, rgba(7,26,15,.92), rgba(7,26,15,.74) 50%, rgba(7,26,15,.9)), url("../assets/img/1542273917363-3b1817f69a2d.jpg") center / cover; }
 .town-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
 .town-intro { font-size: 1.08rem; opacity: .9; max-width: 60ch; margin: 0; }
 .town-facts { margin: 0; display: grid; gap: 12px; }

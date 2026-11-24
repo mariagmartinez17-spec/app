@@ -8,8 +8,8 @@
        debe confirmar la dueña del negocio antes de difundir el sitio.
    ===================================================================== */
 
-const IMG = (id, w = 1200) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+// Fotos guardadas en assets/img/. Para usar fotos propias, ponlas ahí y cambia el id.
+const IMG = (id) => `assets/img/${id}.jpg`;
 
 window.SITE = {
   nombre: "Cabañas El Puente",
