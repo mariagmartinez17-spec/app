@@ -217,12 +217,15 @@
   $("#loc-hours").textContent = `Entrada desde las ${S.horarios.checkIn} · Salida antes de las ${S.horarios.checkOut}`;
   const mapQ = U.mapa || U.direccion;
   const mapsBtn = $("#loc-maps");
-  if (mapQ) {
-    mapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`;
+  // Dentro de un visor que bloquea mapas incrustados, mostramos una tarjeta con enlace.
+  let embedded = false; try { embedded = window.self !== window.top; } catch { embedded = true; }
+  if (mapQ) mapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`;
+  else mapsBtn.remove();
+  if (mapQ && !embedded) {
     $("#map-wrap").innerHTML = `<iframe title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(mapQ)}&z=14&output=embed"></iframe>`;
   } else {
-    mapsBtn.remove();
-    $("#map-wrap").innerHTML = `<div class="map-placeholder"><img src="assets/img/1542273917363-3b1817f69a2d.jpg" alt="" loading="lazy"><div>${icon("pin")}<p><b>Rodeados de naturaleza</b><br>Escríbenos y te enviamos la ubicación.</p></div></div>`;
+    const where = U.pueblo ? `${esc(U.pueblo)}, ${esc(U.estado || "")}` : "Rodeados de naturaleza";
+    $("#map-wrap").innerHTML = `<div class="map-placeholder"><img src="assets/img/1542273917363-3b1817f69a2d.jpg" alt="" loading="lazy"><div>${icon("pin")}<p><b>${where}</b><br>${mapQ ? "Usa «Abrir en Google Maps» para ver la ruta." : "Escríbenos y te enviamos la ubicación."}</p></div></div>`;
   }
   const askBtn = $("#loc-ask"); askBtn.dataset.wa = "Hola, ¿me pueden compartir la ubicación y cómo llegar a las cabañas?";
 
