@@ -37,11 +37,12 @@ window.SITE = {
   pueblo: {
     titulo: "Mazamitla, Pueblo Mágico",
     intro:
-      "Conocido como «la Suiza de México», Mazamitla es un Pueblo Mágico (desde 2005) en la Sierra del Tigre, al sur de Jalisco. Bosques de pino, aire frío y limpio, calles empedradas y casitas de fachada blanca con techos de teja y balcones de madera.",
+      "Mazamitla es un Pueblo Mágico (desde 2005) conocido por sus bosques y su clima fresco. Le dicen «la Suiza de México»: está en la Sierra del Tigre, al sur de Jalisco, rodeado de pinos, con aire limpio, neblina por las mañanas, calles empedradas y casitas de fachada blanca con techos de teja y balcones de madera.",
     datos: [
       ["Pueblo Mágico", "desde 2005"],
       ["≈ 2 h", "desde Guadalajara"],
-      ["Sierra del Tigre", "bosque de pino"],
+      ["Clima fresco", "todo el año"],
+      ["Bosque de pino", "Sierra del Tigre"],
     ],
     lugares: [
       { icono: "water", titulo: "Cascada El Salto", texto: "Una caminata entre pinos en la zona de Los Cazos te lleva hasta esta cascada." },
