@@ -183,8 +183,10 @@
   /* ---------- Servicios / experiencias / políticas / FAQ ---------- */
   $("#service-grid").innerHTML = S.servicios.map((s) => `
     <li class="reveal"><span class="v-ico">${icon(s.icono)}</span><b>${esc(s.titulo)}</b><p>${esc(s.texto)}</p></li>`).join("");
-  $("#exp-grid").innerHTML = S.experiencias.map((x) => `
-    <article class="exp reveal"><img src="${esc(x.foto)}" alt="" loading="lazy"><div><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div></article>`).join("");
+  const EXP_ICONS = ["fire", "tree", "moon", "water"];
+  $("#exp-grid").innerHTML = S.experiencias.map((x, i) => x.foto
+    ? `<article class="exp reveal"><img src="${esc(x.foto)}" alt="" loading="lazy"><div><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div></article>`
+    : `<article class="exp no-photo reveal"><div><span class="v-ico">${icon(x.icono || EXP_ICONS[i % EXP_ICONS.length])}</span><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div></article>`).join("");
   $("#policies").innerHTML = S.politicas.map(([t, d]) => `<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("");
   $("#faq-list").innerHTML = S.faq.map(([q, a], i) => `<details class="reveal"${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
@@ -225,7 +227,7 @@
     $("#map-wrap").innerHTML = `<iframe title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(mapQ)}&z=14&output=embed"></iframe>`;
   } else {
     const where = U.pueblo ? `${esc(U.pueblo)}, ${esc(U.estado || "")}` : "Rodeados de naturaleza";
-    $("#map-wrap").innerHTML = `<div class="map-placeholder"><img src="assets/img/1542273917363-3b1817f69a2d.jpg" alt="" loading="lazy"><div>${icon("pin")}<p><b>${where}</b><br>${mapQ ? "Usa «Abrir en Google Maps» para ver la ruta." : "Escríbenos y te enviamos la ubicación."}</p></div></div>`;
+    $("#map-wrap").innerHTML = `<div class="map-placeholder"><img src="assets/img/rustica-patio.jpg" alt="" loading="lazy"><div>${icon("pin")}<p><b>${where}</b><br>${mapQ ? "Usa «Abrir en Google Maps» para ver la ruta." : "Escríbenos y te enviamos la ubicación."}</p></div></div>`;
   }
   const askBtn = $("#loc-ask"); askBtn.dataset.wa = "Hola, ¿me pueden compartir la ubicación y cómo llegar a las cabañas?";
 

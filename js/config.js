@@ -57,85 +57,62 @@ window.SITE = {
   recargoFinDeSemana: 0.15, // +15 % viernes y sábado. Pon 0 para desactivar.
 
   /* -------------------------- CABAÑAS -------------------------- */
-  // PENDIENTE — nombres, capacidad y precios de ejemplo.
+  // PENDIENTE — confirmar capacidad y precios.
   cabanas: [
     {
       id: "roble",
       nombre: "Cabaña El Roble",
-      etiqueta: "Ideal para parejas",
-      capacidad: 2,
-      recamaras: 1,
-      camas: "1 cama King",
-      banos: 1,
-      m2: 38,
-      precio: 1450,
-      descripcion:
-        "Cabaña de troncos rodeada de pinos, con chimenea frente a la cama y terraza privada para el café de la mañana. Pensada para desconectarse en pareja.",
-      destacados: ["Chimenea", "Terraza privada", "Vista al bosque", "Cafetera"],
-      fotos: [
-        IMG("1449158743715-0a90ebb6d2d8"),
-        IMG("1505693416388-ac5ce068fe85"),
-        IMG("1499696010180-025ef6e1a8f9"),
-      ],
-    },
-    {
-      id: "pino",
-      nombre: "Cabaña El Pino",
-      etiqueta: "Más reservada",
-      capacidad: 4,
+      etiqueta: "Rústica de madera",
+      capacidad: 6, // PENDIENTE — confirmar
       recamaras: 2,
-      camas: "1 Queen + 2 individuales",
-      banos: 1,
-      m2: 55,
-      precio: 2200,
+      camas: "3 camas + sofá", // PENDIENTE — tamaños de cama
+      banos: 1.5,
+      m2: 0, // PENDIENTE
+      precio: 1950, // PENDIENTE
       descripcion:
-        "Estilo A-frame con ventanales de piso a techo, cocina equipada y asador propio. Perfecta para familias pequeñas o dos parejas.",
-      destacados: ["Asador propio", "Cocina equipada", "Ventanales", "Wi-Fi"],
+        "Toda de madera por dentro: techos con vigas, tapanco, chimenea de piedra y candil para las noches frías. Por fuera, patio de piedra con mesa de jardín y un porche entre flores y pinos.",
+      destacados: ["Chimenea de piedra", "Tapanco", "Patio y porche", "Cocina equipada"],
+      // Fotos reales.
       fotos: [
-        IMG("1595521624992-48a59aef95e3"),
-        IMG("1583847268964-b28dc8f51f92"),
-        IMG("1522771739844-6a9f6d5f14af"),
-      ],
-    },
-    {
-      id: "rio",
-      nombre: "Cabaña El Río",
-      etiqueta: "Junto al agua",
-      capacidad: 4,
-      recamaras: 1,
-      camas: "1 Queen + sofá cama",
-      banos: 1,
-      m2: 48,
-      precio: 1950,
-      descripcion:
-        "A unos pasos del río. Duerme con el sonido del agua, descansa en la hamaca y cena bajo las estrellas en el fogatero.",
-      destacados: ["Hamaca", "Fogatero", "Cerca del río", "Chimenea"],
-      fotos: [
-        IMG("1587061949409-02df41d5e562"),
-        IMG("1513694203232-719a280e022f"),
-        IMG("1441974231531-c6227db76b6e"),
+        IMG("rustica-fachada"),
+        IMG("rustica-sala"),
+        IMG("rustica-recamara-1"),
+        IMG("rustica-recamara-2"),
+        IMG("rustica-cocina"),
+        IMG("rustica-tapanco"),
+        IMG("rustica-bano"),
+        IMG("rustica-medio-bano"),
+        IMG("rustica-patio"),
+        IMG("rustica-porche"),
       ],
     },
     {
       id: "mirador",
       nombre: "Cabaña El Mirador",
-      etiqueta: "Para grupos",
-      capacidad: 6,
+      etiqueta: "Moderna para grupos",
+      capacidad: 6, // PENDIENTE — confirmar
       recamaras: 3,
-      camas: "2 Queen + 2 individuales",
+      camas: "3 camas matrimoniales", // PENDIENTE — tamaños de cama
       banos: 2,
-      m2: 85,
-      precio: 3200,
+      m2: 0, // PENDIENTE
+      precio: 3200, // PENDIENTE
       descripcion:
-        "La más amplia del complejo. Gran comedor de madera para compartir en grupo, cocina integral con barra y una escalera de madera y cristal bajo un tragaluz que deja entrar el verde de los árboles.",
-      destacados: ["Comedor de madera", "Cocina con barra", "Tragaluz entre árboles", "2 baños"],
-      // Fotos reales (PENDIENTE: confirmar que son de esta cabaña).
+        "Casa amplia bajo los pinos: sala de doble altura con chimenea, comedor de madera para todo el grupo, cocina integral con barra, tres recámaras y baño con tina. La escalera de madera y cristal sube bajo un tragaluz lleno de verde.",
+      destacados: ["Sala con chimenea", "Baño con tina", "Comedor para grupo", "Estacionamiento"],
+      // Fotos reales.
       fotos: [
+        IMG("puente-fachada"),
+        IMG("puente-sala"),
         IMG("puente-comedor"),
         IMG("puente-cocina"),
+        IMG("puente-recamara-1"),
+        IMG("puente-recamara-2"),
+        IMG("puente-recamara-3"),
+        IMG("puente-tina"),
+        IMG("puente-bano-1"),
+        IMG("puente-bano-2"),
         IMG("puente-escalera"),
         IMG("puente-tragaluz"),
-        IMG("1542718610-a1d656d1884c"),
       ],
     },
   ],
@@ -155,22 +132,26 @@ window.SITE = {
 
   /* -------------------------- EXPERIENCIAS -------------------------- */
   experiencias: [
-    { titulo: "Fogata bajo las estrellas", texto: "Malvaviscos, historias y un cielo sin contaminación lumínica.", foto: IMG("1478131143081-80f7f84ca84d", 900) },
-    { titulo: "Senderos entre pinos", texto: "Caminatas tranquilas bajo los árboles, ideales al amanecer.", foto: IMG("1440581572325-0bea30075d9d", 900) },
-    { titulo: "Noche de observación", texto: "Lejos de la ciudad, la Vía Láctea se ve a simple vista.", foto: IMG("1517824806704-9040b037703b", 900) },
-    { titulo: "Junto al río", texto: "El agua corriendo entre los pinos: el sonido perfecto para leer o no hacer nada.", foto: IMG("1473448912268-2022ce9509d8", 900) },
+    { titulo: "Fogata bajo las estrellas", texto: "Malvaviscos, historias y un cielo sin contaminación lumínica." },
+    { titulo: "Senderos entre pinos", texto: "Caminatas tranquilas bajo los árboles, ideales al amanecer." },
+    { titulo: "Noche de observación", texto: "Lejos de la ciudad, la Vía Láctea se ve a simple vista." },
+    { titulo: "Junto al río", texto: "El agua corriendo entre los pinos: el sonido perfecto para leer o no hacer nada." },
   ],
 
   /* -------------------------- GALERÍA -------------------------- */
   galeria: [
+    IMG("rustica-sala"),
+    IMG("rustica-fachada"),
+    IMG("puente-sala"),
+    IMG("rustica-recamara-2"),
+    IMG("puente-tina"),
     IMG("puente-comedor"),
+    IMG("rustica-tapanco"),
+    IMG("puente-recamara-3"),
+    IMG("rustica-cocina"),
     IMG("puente-escalera"),
-    IMG("puente-cocina"),
-    IMG("puente-tragaluz"),
-    IMG("1447752875215-b2761acb3c5d"),
-    IMG("1418065460487-3e41a6c84dc5"),
-    IMG("1478131143081-80f7f84ca84d"),
-    IMG("1587061949409-02df41d5e562"),
+    IMG("rustica-patio"),
+    IMG("puente-fachada"),
   ],
 
   /* -------------------------- POLÍTICAS -------------------------- */
