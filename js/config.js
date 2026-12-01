@@ -126,12 +126,15 @@ window.SITE = {
       m2: 85,
       precio: 3200,
       descripcion:
-        "La más amplia del complejo, en la parte alta del terreno. Atardeceres sobre la montaña, sala con chimenea y una terraza grande con asador.",
-      destacados: ["Vista panorámica", "2 baños", "Terraza con asador", "Chimenea"],
+        "La más amplia del complejo. Gran comedor de madera para compartir en grupo, cocina integral con barra y una escalera de madera y cristal bajo un tragaluz que deja entrar el verde de los árboles.",
+      destacados: ["Comedor de madera", "Cocina con barra", "Tragaluz entre árboles", "2 baños"],
+      // Fotos reales (PENDIENTE: confirmar que son de esta cabaña).
       fotos: [
+        IMG("puente-comedor"),
+        IMG("puente-cocina"),
+        IMG("puente-escalera"),
+        IMG("puente-tragaluz"),
         IMG("1542718610-a1d656d1884c"),
-        IMG("1511497584788-876760111969"),
-        IMG("1542273917363-3b1817f69a2d"),
       ],
     },
   ],
@@ -159,14 +162,14 @@ window.SITE = {
 
   /* -------------------------- GALERÍA -------------------------- */
   galeria: [
+    IMG("puente-comedor"),
+    IMG("puente-escalera"),
+    IMG("puente-cocina"),
+    IMG("puente-tragaluz"),
     IMG("1447752875215-b2761acb3c5d"),
-    IMG("1595521624992-48a59aef95e3"),
-    IMG("1513836279014-a89f7a76ae86"),
-    IMG("1499696010180-025ef6e1a8f9"),
-    IMG("1478131143081-80f7f84ca84d"),
     IMG("1418065460487-3e41a6c84dc5"),
+    IMG("1478131143081-80f7f84ca84d"),
     IMG("1587061949409-02df41d5e562"),
-    IMG("1511497584788-876760111969"),
   ],
 
   /* -------------------------- POLÍTICAS -------------------------- */
