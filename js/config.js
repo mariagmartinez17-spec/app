@@ -59,18 +59,18 @@ window.SITE = {
   diasFinDeSemana: [5, 6, 0],
 
   /* -------------------------- CABAÑAS -------------------------- */
-  // PENDIENTE — confirmar capacidad y precios.
   cabanas: [
     {
       id: "roble",
-      nombre: "Cabaña El Roble",
-      etiqueta: "Rústica de madera",
-      capacidad: 6, // PENDIENTE — confirmar
+      nombre: "Cabaña del Puente",
+      etiqueta: "Rústica de madera · hasta 8 personas",
+      capacidad: 8,
       recamaras: 2,
       camas: "3 camas + sofá", // PENDIENTE — tamaños de cama
       banos: 1.5,
       m2: 0, // PENDIENTE
-      precio: 1950, // PENDIENTE
+      precio: 1800,            // lunes a jueves, por noche (MXN)
+      precioFinDeSemana: 2100, // viernes, sábado y domingo, por noche (MXN)
       descripcion:
         "Toda de madera por dentro: techos con vigas, tapanco, chimenea de piedra y candil para las noches frías. Por fuera, patio de piedra con mesa de jardín y un porche entre flores y pinos.",
       destacados: ["Chimenea de piedra", "Tapanco", "Patio y porche", "Cocina equipada"],
