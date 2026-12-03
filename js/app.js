@@ -95,7 +95,26 @@
   const byId = (id) => cabins.find((c) => c.id === id);
   let minGuests = 0;
 
-  if (S.recargoFinDeSemana > 0) $("#weekend-note").textContent = `Viernes y sábado +${Math.round(S.recargoFinDeSemana * 100)} %.`;
+  /* ---------- Tarifas: entre semana y fin de semana ---------- */
+  const FDS = S.diasFinDeSemana || [5, 6, 0];
+  const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const hasFds = (c) => c.precioFinDeSemana && c.precioFinDeSemana !== c.precio;
+  const nightPrice = (c, d) => (hasFds(c) && FDS.includes(d.getDay()) ? c.precioFinDeSemana : c.precio);
+  const minPrice = (c) => Math.min(c.precio, c.precioFinDeSemana || c.precio);
+  const maxPrice = (c) => Math.max(c.precio, c.precioFinDeSemana || c.precio);
+  // Etiquetas legibles: "Lun – Jue" y "Vie · Sáb · Dom"
+  const weekDays = [1, 2, 3, 4, 5, 6, 0].filter((d) => !FDS.includes(d));
+  const labelRange = (ds) => (ds.length > 2 ? `${DIAS[ds[0]]} – ${DIAS[ds[ds.length - 1]]}` : ds.map((d) => DIAS[d]).join(" · "));
+  const LBL_SEMANA = labelRange(weekDays);
+  const LBL_FDS = [5, 6, 0, 1, 2, 3, 4].filter((d) => FDS.includes(d)).map((d) => DIAS[d]).join(" · ");
+  function ratesHTML(c, big = false) {
+    if (!hasFds(c)) return `<div class="price">${money(c.precio)} <small>/ noche</small></div>`;
+    return `<div class="rates${big ? " rates-lg" : ""}" aria-label="Tarifas por noche">
+      <div class="rate"><span class="rate-days">${LBL_SEMANA}</span><span class="rate-amt">${money(c.precio)}</span><small>por noche</small></div>
+      <div class="rate rate-hot"><span class="rate-days">${LBL_FDS}</span><span class="rate-amt">${money(c.precioFinDeSemana)}</span><small>por noche</small></div>
+    </div>`;
+  }
+  if (cabins.some(hasFds)) $("#weekend-note").textContent = `Tarifa de fin de semana: ${LBL_FDS.replace(/ · /g, ", ")}.`;
 
   function renderCabins() {
     const grid = $("#cabin-grid");
@@ -117,9 +136,9 @@
           </ul>
           <p>${esc(c.descripcion)}</p>
           <div class="tags">${c.destacados.map((d) => `<span>${esc(d)}</span>`).join("")}</div>
-          <div class="cabin-foot">
-            <div class="price">${money(c.precio)} <small>/ noche</small></div>
-            <button class="btn btn-primary btn-sm" type="button" data-book="${esc(c.id)}">Reservar</button>
+          <div class="cabin-foot${hasFds(c) ? " stacked" : ""}">
+            ${ratesHTML(c)}
+            <button class="btn btn-primary${hasFds(c) ? " btn-block" : " btn-sm"}" type="button" data-book="${esc(c.id)}">Reservar</button>
           </div>
         </div>
       </article>`).join("");
@@ -165,9 +184,9 @@
       </ul>
       <p class="muted">${esc(c.descripcion)}</p>
       <ul class="feature-list">${c.destacados.concat(S.servicios.slice(0, 4).map((s) => s.titulo)).filter((v, i, a) => a.indexOf(v) === i).map((d) => `<li>${icon("check")} ${esc(d)}</li>`).join("")}</ul>
-      <div class="cabin-foot">
-        <div class="price">${money(c.precio)} <small>/ noche</small></div>
-        <button class="btn btn-accent" type="button" data-book-modal="${esc(c.id)}">Reservar esta cabaña</button>
+      <div class="cabin-foot${hasFds(c) ? " stacked" : ""}">
+        ${ratesHTML(c, true)}
+        <button class="btn btn-accent${hasFds(c) ? " btn-block" : ""}" type="button" data-book-modal="${esc(c.id)}">Reservar esta cabaña</button>
       </div>`;
     const track = $(".track", modal), dots = $$(".dots span", modal);
     const step = (d) => track.scrollBy({ left: d * track.clientWidth, behavior: "smooth" });
@@ -260,7 +279,7 @@
     setFilter(g);
     $("#b-in").value = sIn.value; $("#b-out").value = sOut.value;
     $("#b-adults").value = g; $("#b-kids").value = 0;
-    const fit = cabins.filter((c) => c.capacidad >= g).sort((a, b) => a.precio - b.precio)[0];
+    const fit = cabins.filter((c) => c.capacidad >= g).sort((a, b) => minPrice(a) - minPrice(b))[0];
     if (fit) bCabin.value = fit.id;
     calc();
     $("#cabanas").scrollIntoView();
@@ -270,20 +289,20 @@
   /* ---------- Reserva ---------- */
   const form = $("#booking-form");
   const bCabin = $("#b-cabin"), bIn = $("#b-in"), bOut = $("#b-out"), bA = $("#b-adults"), bK = $("#b-kids"), bName = $("#b-name");
-  bCabin.innerHTML = cabins.map((c) => `<option value="${esc(c.id)}">${esc(c.nombre)} · hasta ${c.capacidad} · ${money(c.precio)}/noche</option>`).join("");
+  bCabin.innerHTML = cabins.map((c) => `<option value="${esc(c.id)}">${esc(c.nombre)} · hasta ${c.capacidad} · ${hasFds(c) ? "desde " : ""}${money(minPrice(c))}/noche</option>`).join("");
   linkDates(bIn, bOut);
 
   function quote() {
     const c = byId(bCabin.value);
     const a = parse(bIn.value), b = parse(bOut.value);
     if (!c || !a || !b || b <= a) return { c, nights: 0 };
-    let nights = 0, weekend = 0;
+    let nights = 0, weekend = 0, total = 0;
     for (let d = new Date(a); d < b; d = new Date(d.getTime() + DAY)) {
-      nights++; const wd = d.getDay(); if (wd === 5 || wd === 6) weekend++;
+      nights++; total += nightPrice(c, d);
+      if (hasFds(c) && FDS.includes(d.getDay())) weekend++;
     }
-    const base = nights * c.precio;
-    const extra = Math.round(weekend * c.precio * (S.recargoFinDeSemana || 0));
-    return { c, nights, weekend, base, extra, total: base + extra };
+    const weekday = nights - weekend;
+    return { c, nights, weekend, weekday, total };
   }
   function calc() {
     const q = quote(), box = $("#summary");
@@ -291,8 +310,10 @@
     if (!q.nights) { box.innerHTML = `<p class="muted">Selecciona fechas para ver el total.</p>`; return q; }
     box.innerHTML = `<dl>
       <div><dt>${fmtDate(bIn.value)} → ${fmtDate(bOut.value)}</dt><dd>${q.nights} noche${q.nights > 1 ? "s" : ""}</dd></div>
-      <div><dt>${money(q.c.precio)} × ${q.nights}</dt><dd>${money(q.base)}</dd></div>
-      ${q.extra ? `<div><dt>Fin de semana (${q.weekend} noche${q.weekend > 1 ? "s" : ""})</dt><dd>+ ${money(q.extra)}</dd></div>` : ""}
+      ${hasFds(q.c)
+        ? `${q.weekday ? `<div><dt>${LBL_SEMANA}: ${money(q.c.precio)} × ${q.weekday}</dt><dd>${money(q.weekday * q.c.precio)}</dd></div>` : ""}
+           ${q.weekend ? `<div><dt>${LBL_FDS}: ${money(q.c.precioFinDeSemana)} × ${q.weekend}</dt><dd>${money(q.weekend * q.c.precioFinDeSemana)}</dd></div>` : ""}`
+        : `<div><dt>${money(q.c.precio)} × ${q.nights}</dt><dd>${money(q.total)}</dd></div>`}
       <div class="total"><dt>Total estimado</dt><dd>${money(q.total)}</dd></div>
       ${S.politicas.some(([t]) => /anticipo/i.test(t)) ? `<div><dt>Anticipo (50 %)</dt><dd>${money(Math.ceil(q.total / 2))}</dd></div>` : ""}
     </dl>${guests > q.c.capacidad ? `<p class="form-error" style="margin:10px 0 0">Esta cabaña es para máximo ${q.c.capacidad} personas.</p>` : ""}`;
@@ -351,7 +372,7 @@
     "@context": "https://schema.org", "@type": "LodgingBusiness", name: S.nombre, description: S.eslogan,
     url: location.origin + location.pathname, image: cabins.map((c) => c.fotos[0]),
     checkinTime: S.horarios.checkIn, checkoutTime: S.horarios.checkOut,
-    priceRange: `${money(Math.min(...cabins.map((c) => c.precio)))} – ${money(Math.max(...cabins.map((c) => c.precio)))}`,
+    priceRange: `${money(Math.min(...cabins.map(minPrice)))} – ${money(Math.max(...cabins.map(maxPrice)))}`,
     amenityFeature: S.servicios.map((s) => ({ "@type": "LocationFeatureSpecification", name: s.titulo, value: true })),
   };
   if (waNumber) ld.telephone = "+" + waNumber;

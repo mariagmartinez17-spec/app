@@ -460,3 +460,26 @@ body::before { /* grano artesanal muy sutil */
 .exp.no-photo::before { display: none; }
 .exp.no-photo .v-ico { margin-bottom: 14px; color: #f6cf9c; background: rgba(246,207,156,.14); }
 .hero-media img { object-position: center 35%; }
+
+/* ---------- Tarifas entre semana / fin de semana ---------- */
+.cabin-foot.stacked { flex-direction: column; align-items: stretch; gap: 14px; }
+.rates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rate {
+  position: relative; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 12px;
+  border-radius: 14px; background: var(--bg-alt); border: 1.5px solid var(--line);
+}
+.rate-days { font: 700 .72rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rate-amt { font: 700 1.65rem/1.1 var(--font-display); color: var(--text); font-variant-numeric: tabular-nums; }
+.rate small { font-size: .78rem; color: var(--muted); }
+.rate-hot {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--accent) 6%, var(--surface)));
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.rate-hot .rate-days { color: var(--accent); }
+.rate-hot::after {
+  content: "Fin de semana"; position: absolute; top: -10px; right: 10px;
+  font: 700 .64rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+}
+.rates-lg .rate-amt { font-size: 1.9rem; }
+@media (max-width: 360px) { .rates { grid-template-columns: 1fr; } }

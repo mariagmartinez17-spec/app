@@ -54,7 +54,9 @@ window.SITE = {
 
   horarios: { checkIn: "15:00", checkOut: "12:00" }, // PENDIENTE
   minNoches: 1,
-  recargoFinDeSemana: 0.15, // +15 % viernes y sábado. Pon 0 para desactivar.
+  // Noches que cuentan como fin de semana (0 = domingo, 5 = viernes, 6 = sábado).
+  // Cada cabaña puede tener "precioFinDeSemana"; si no lo tiene, cobra "precio" todos los días.
+  diasFinDeSemana: [5, 6, 0],
 
   /* -------------------------- CABAÑAS -------------------------- */
   // PENDIENTE — confirmar capacidad y precios.
@@ -89,20 +91,21 @@ window.SITE = {
     {
       id: "mirador",
       nombre: "Cabaña El Mirador",
-      etiqueta: "Moderna para grupos",
-      capacidad: 6, // PENDIENTE — confirmar
+      etiqueta: "Casa grande · hasta 8 personas",
+      capacidad: 8,
       recamaras: 3,
       camas: "3 camas matrimoniales", // PENDIENTE — tamaños de cama
       banos: 2,
       m2: 0, // PENDIENTE
-      precio: 3200, // PENDIENTE
+      precio: 4000,            // lunes a jueves, por noche (MXN)
+      precioFinDeSemana: 5200, // viernes, sábado y domingo, por noche (MXN)
       descripcion:
         "Casa amplia bajo los pinos: sala de doble altura con chimenea, comedor de madera para todo el grupo, cocina integral con barra, tres recámaras y baño con tina. La escalera de madera y cristal sube bajo un tragaluz lleno de verde.",
       destacados: ["Sala con chimenea", "Baño con tina", "Comedor para grupo", "Estacionamiento"],
       // Fotos reales.
       fotos: [
-        IMG("puente-fachada"),
         IMG("puente-sala"),
+        IMG("puente-fachada"),
         IMG("puente-comedor"),
         IMG("puente-cocina"),
         IMG("puente-recamara-1"),
