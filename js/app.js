@@ -93,6 +93,7 @@
   const cabins = S.cabanas;
   const maxCap = Math.max(...cabins.map((c) => c.capacidad));
   const byId = (id) => cabins.find((c) => c.id === id);
+  const fullName = (c) => (c.tipo ? `${c.nombre} (${c.tipo})` : c.nombre);
   let minGuests = 0;
 
   /* ---------- Tarifas: entre semana y fin de semana ---------- */
@@ -289,7 +290,7 @@
   /* ---------- Reserva ---------- */
   const form = $("#booking-form");
   const bCabin = $("#b-cabin"), bIn = $("#b-in"), bOut = $("#b-out"), bA = $("#b-adults"), bK = $("#b-kids"), bName = $("#b-name");
-  bCabin.innerHTML = cabins.map((c) => `<option value="${esc(c.id)}">${esc(c.nombre)} · hasta ${c.capacidad} · ${hasFds(c) ? "desde " : ""}${money(minPrice(c))}/noche</option>`).join("");
+  bCabin.innerHTML = cabins.map((c) => `<option value="${esc(c.id)}">${esc(fullName(c))} · hasta ${c.capacidad} · ${hasFds(c) ? "desde " : ""}${money(minPrice(c))}/noche</option>`).join("");
   linkDates(bIn, bOut);
 
   function quote() {
@@ -338,7 +339,7 @@
     if (!bIn.value) { msg = "Elige tu fecha de llegada."; bIn.setAttribute("aria-invalid", "true"); bIn.focus(); }
     else if (!q.nights) { msg = "La salida debe ser después de la llegada."; bOut.setAttribute("aria-invalid", "true"); bOut.focus(); }
     else if (q.nights < S.minNoches) { msg = `La estancia mínima es de ${S.minNoches} noches.`; bOut.focus(); }
-    else if (guests > q.c.capacidad) { msg = `${q.c.nombre} es para máximo ${q.c.capacidad} personas. Elige otra cabaña o escríbenos.`; bCabin.focus(); }
+    else if (guests > q.c.capacidad) { msg = `${fullName(q.c)} es para máximo ${q.c.capacidad} personas. Elige otra cabaña o escríbenos.`; bCabin.focus(); }
     else if (!bName.value.trim()) { msg = "Escribe tu nombre para la reserva."; bName.setAttribute("aria-invalid", "true"); bName.focus(); }
     err.hidden = !msg; err.textContent = msg;
     if (msg) return;
@@ -347,7 +348,7 @@
     const text = [
       `¡Hola! Quiero reservar en ${S.nombre} 🌲`,
       ``,
-      `• Cabaña: ${q.c.nombre}`,
+      `• Cabaña: ${fullName(q.c)}`,
       `• Llegada: ${fmtDate(bIn.value)}`,
       `• Salida: ${fmtDate(bOut.value)} (${q.nights} noche${q.nights > 1 ? "s" : ""})`,
       `• Huéspedes: ${bA.value} adulto(s)${+bK.value ? `, ${bK.value} niño(s)` : ""}`,

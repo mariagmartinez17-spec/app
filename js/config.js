@@ -62,7 +62,8 @@ window.SITE = {
   cabanas: [
     {
       id: "roble",
-      nombre: "Cabaña del Puente",
+      nombre: "Cabañas del Puente",
+      tipo: "Rústica de madera",
       etiqueta: "Rústica de madera · hasta 8 personas",
       capacidad: 8,
       recamaras: 2,
@@ -90,7 +91,8 @@ window.SITE = {
     },
     {
       id: "puente",
-      nombre: "Cabañas El Puente",
+      nombre: "Cabañas del Puente",
+      tipo: "Casa grande",
       etiqueta: "Casa grande · hasta 8 personas",
       capacidad: 8,
       recamaras: 3,
