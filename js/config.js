@@ -64,8 +64,8 @@ window.SITE = {
       id: "roble",
       nombre: "Cabañas del Puente",
       tipo: "Rústica de madera",
-      etiqueta: "Rústica de madera · hasta 8 personas",
-      capacidad: 8,
+      etiqueta: "Rústica de madera · hasta 6 personas",
+      capacidad: 6,
       recamaras: 2,
       camas: "3 camas + sofá", // PENDIENTE — tamaños de cama
       banos: 1.5,
