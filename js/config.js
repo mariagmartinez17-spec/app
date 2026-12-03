@@ -89,8 +89,8 @@ window.SITE = {
       ],
     },
     {
-      id: "mirador",
-      nombre: "Cabaña El Mirador",
+      id: "puente",
+      nombre: "Cabañas El Puente",
       etiqueta: "Casa grande · hasta 8 personas",
       capacidad: 8,
       recamaras: 3,
