@@ -235,7 +235,7 @@
   const U = S.ubicacion || {};
   $("#loc-address").textContent = U.direccion || "Te compartimos la ubicación exacta al confirmar tu reserva.";
   $("#loc-ref").textContent = U.referencia || "Pídenos indicaciones por WhatsApp y te enviamos el pin de ubicación.";
-  $("#loc-hours").textContent = `Entrada desde las ${S.horarios.checkIn} · Salida antes de las ${S.horarios.checkOut}`;
+  $("#loc-hours").textContent = `Entrada a partir de la ${S.horarios.checkInTexto || S.horarios.checkIn} · Salida a las ${S.horarios.checkOutTexto || S.horarios.checkOut}`;
   const mapQ = U.mapa || U.direccion;
   const mapsBtn = $("#loc-maps");
   // Dentro de un visor que bloquea mapas incrustados, mostramos una tarjeta con enlace.

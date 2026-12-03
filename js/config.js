@@ -52,7 +52,7 @@ window.SITE = {
     ],
   },
 
-  horarios: { checkIn: "15:00", checkOut: "12:00" }, // PENDIENTE
+  horarios: { checkIn: "13:00", checkOut: "12:00", checkInTexto: "1:00 p. m.", checkOutTexto: "12:00 del mediodía" },
   minNoches: 1,
   // Noches que cuentan como fin de semana (0 = domingo, 5 = viernes, 6 = sábado).
   // Cada cabaña puede tener "precioFinDeSemana"; si no lo tiene, cobra "precio" todos los días.
@@ -174,7 +174,7 @@ window.SITE = {
     ["¿Qué clima hace en Mazamitla?", "Es clima de montaña: días templados y noches frescas todo el año, y frías en invierno. Trae ropa abrigadora; la chimenea hace el resto."],
     ["¿Hay señal de celular?", "Hay Wi-Fi en las cabañas. La señal de celular puede variar según tu compañía."],
     ["¿Puedo llevar a mi mascota?", "Escríbenos antes de reservar para confirmar si hay una cabaña disponible para mascotas."],
-    ["¿A qué hora es la entrada y la salida?", "Entrada a partir de las 15:00 y salida antes de las 12:00. Si necesitas otro horario, pregúntanos."],
+    ["¿A qué hora es la entrada y la salida?", "La entrada es a partir de la 1:00 p. m. y la salida a las 12:00 del mediodía. Si necesitas otro horario, pregúntanos."],
     ["¿Qué debo llevar?", "Ropa abrigadora, calzado cómodo para caminar, lámpara y tus alimentos. Nosotros ponemos blancos, toallas, leña y utensilios de cocina."],
   ],
 };
